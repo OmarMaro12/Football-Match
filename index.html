@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Football Scoreboard</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    body {
+        font-family: 'Orbitron', sans-serif;
+        background: #00111f;
+        margin: 0;
+        padding: 0;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .scoreboard {
+        width: 95%;
+        max-width: 500px;
+        background: rgba(255,255,255,0.07);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(0,255,255,0.3);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(0,255,255,0.2);
+    }
+
+    .title {
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-shadow: 0 0 8px cyan;
+    }
+
+    .teams {
+        display: flex;
+        justify-content: space-between;
+        font-size: 20px;
+        margin-bottom: 15px;
+        padding: 0 10px;
+    }
+
+    .score {
+        font-size: 50px;
+        text-align: center;
+        margin-bottom: 25px;
+        text-shadow: 0 0 10px cyan;
+    }
+
+    .row {
+        display: flex;
+        flex-direction: column;
+        background: rgba(255,255,255,0.08);
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .stat-name {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .stat {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+    }
+
+    .stat span {
+        font-size: 22px;
+    }
+
+    .btn {
+        background: cyan;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+        color: black;
+        font-size: 18px;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        background: white;
+    }
+
+    .reset {
+        width: 100%;
+        margin-top: 15px;
+        background: red;
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .reset:hover {
+        background: rgb(255, 80, 80);
+        transform: scale(1.05);
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="scoreboard">
+
+    <div class="title">⚽ MATCH STATS</div>
+
+    <div class="teams">
+        <div>Team Mahmoud</div>
+        <div>Team Omar</div>
+    </div>
+
+    <div class="score">
+        <span id="goalA">0</span> - <span id="goalB">0</span>
+    </div>
+
+    <!-- Stats Blocks -->
+    <div class="row">
+        <div class="stat-name">Goals</div>
+        <div class="stat">
+            <button class="btn" onclick="add('goalA')">+ A</button>
+            <span id="goalAstat">0</span>
+            <button class="btn" onclick="add('goalB')">+ B</button>
+            <span id="goalBstat">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Fouls</div>
+        <div class="stat">
+            <button class="btn" onclick="add('foulA')">+ A</button>
+            <span id="foulA">0</span>
+            <button class="btn" onclick="add('foulB')">+ B</button>
+            <span id="foulB">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Shots</div>
+        <div class="stat">
+            <button class="btn" onclick="add('shotsA')">+ A</button>
+            <span id="shotsA">0</span>
+            <button class="btn" onclick="add('shotsB')">+ B</button>
+            <span id="shotsB">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Shots On Target</div>
+        <div class="stat">
+            <button class="btn" onclick="add('targetA')">+ A</button>
+            <span id="targetA">0</span>
+            <button class="btn" onclick="add('targetB')">+ B</button>
+            <span id="targetB">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Corners</div>
+        <div class="stat">
+            <button class="btn" onclick="add('cornerA')">+ A</button>
+            <span id="cornerA">0</span>
+            <button class="btn" onclick="add('cornerB')">+ B</button>
+            <span id="cornerB">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Yellow Cards</div>
+        <div class="stat">
+            <button class="btn" onclick="add('yellowA')">+ A</button>
+            <span id="yellowA">0</span>
+            <button class="btn" onclick="add('yellowB')">+ B</button>
+            <span id="yellowB">0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="stat-name">Red Cards</div>
+        <div class="stat">
+            <button class="btn" onclick="add('redA')">+ A</button>
+            <span id="redA">0</span>
+            <button class="btn" onclick="add('redB')">+ B</button>
+            <span id="redB">0</span>
+        </div>
+    </div>
+
+    <button class="reset" onclick="resetAll()">RESET MATCH</button>
+
+</div>
+
+<script>
+    function add(id) {
+        let element = document.getElementById(id);
+        element.innerText = parseInt(element.innerText) + 1;
+
+        if (id === "goalA") document.getElementById("goalAstat").innerText = element.innerText;
+        if (id === "goalB") document.getElementById("goalBstat").innerText = element.innerText;
+    }
+
+    function resetAll() {
+        document.querySelectorAll("span").forEach(s => s.innerText = "0");
+    }
+</script>
+
+</body>
+</html>
